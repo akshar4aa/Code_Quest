@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-space-950 text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-cyber-purple selection:text-white;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.03) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Panel */
+  .glass-panel {
+    @apply bg-space-900/60 backdrop-blur-xl border border-space-800 rounded-2xl;
+  }
+  
+  .glass-panel-hover {
+    @apply hover:bg-space-900/80 hover:border-space-700/80 transition-all duration-300;
+  }
+  
+  .glass-panel-active {
+    @apply bg-space-900/90 border border-cyber-purple/50 shadow-glow-purple;
+  }
+
+  /* Cyber Buttons */
+  .btn-cyber-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-cyber-purple to-cyber-pink text-white font-medium px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-glow-pink hover:scale-[1.02] active:scale-[0.98] border border-cyber-pink/20;
+  }
+  
+  .btn-cyber-secondary {
+    @apply relative overflow-hidden bg-space-800 hover:bg-space-700/80 text-cyber-blue font-medium px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-glow-blue hover:scale-[1.02] active:scale-[0.98] border border-cyber-blue/30;
+  }
+
+  .btn-cyber-success {
+    @apply relative overflow-hidden bg-space-800 hover:bg-space-700/80 text-cyber-emerald font-medium px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-glow-green hover:scale-[1.02] active:scale-[0.98] border border-cyber-emerald/30;
+  }
+
+  /* Neon Text Utilities */
+  .text-glow-purple {
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+  }
+  
+  .text-glow-blue {
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+  }
+  
+  .text-glow-pink {
+    text-shadow: 0 0 10px rgba(244, 63, 94, 0.6);
+  }
+
+  .text-glow-neon {
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
+  }
+}
+
+/* Custom Webkit Scrollbars for Game HUD Feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06060c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a36;
+  border-radius: 10px;
+  border: 1px solid #111122;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+}
+
+/* Custom Scanlines Grid overlay */
+.scanlines-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 4px, 6px 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Starry particles background container */
+.stars-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 40px 70px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 50px 160px, rgba(255,255,255,0.7), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 80px 120px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 110px 80px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 150px 40px, #fff, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: star-drift 60s linear infinite;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Code editor overrides */
+.playground-editor {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  background: rgba(6, 6, 12, 0.85);
+  border: 1px solid rgba(26, 26, 54, 0.8);
+  caret-color: #00f0ff;
+}
+
+.playground-editor:focus {
+  outline: none;
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+/* Cyber grid lines for design */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
